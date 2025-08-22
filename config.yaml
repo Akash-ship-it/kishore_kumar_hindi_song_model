@@ -1,0 +1,53 @@
+# Voice Conversion Model Configuration
+model:
+  name: "kishore_kumar_voice_converter"
+  architecture: "transformer_based"
+  checkpoint_path: "models/checkpoints/"
+  model_path: "models/final_model/"
+
+# Audio Processing
+audio:
+  sample_rate: 22050
+  hop_length: 256
+  win_length: 1024
+  n_fft: 2048
+  mel_channels: 80
+  mel_fmin: 0
+  mel_fmax: 8000
+  segment_length: 8192
+  overlap: 0.5
+
+# Training Parameters
+training:
+  batch_size: 8
+  learning_rate: 0.0001
+  epochs: 1000
+  warmup_steps: 4000
+  gradient_accumulation_steps: 4
+  max_grad_norm: 1.0
+  weight_decay: 0.01
+  
+# Data
+data:
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  max_duration: 30.0  # seconds
+  min_duration: 3.0   # seconds
+  augmentation: true
+  
+# Voice Conversion
+voice_conversion:
+  target_speaker: "kishore_kumar"
+  source_speaker: "any"
+  preserve_emotion: true
+  preserve_rhythm: true
+  quality_enhancement: true
+  
+# Paths
+paths:
+  audio_files: "audio_files/"
+  processed_data: "processed_data/"
+  logs: "logs/"
+  outputs: "outputs/"
+  temp: "temp/"
